@@ -4,43 +4,29 @@ public sealed class MyEditor
 {
         private static readonly Lazy<MyEditor> lazy = new(() => new MyEditor()); // Singleton pattern with lazy initialization
         public static MyEditor Instance => lazy.Value;
-        public enum ShapeType { Point, Line, Rectangle, Ellipse, NodeLine, CubeCascade }
         private readonly Shape[] shapes = new Shape[120];
         private int count;
         public IReadOnlyList<Shape> Shapes => new ArraySegment<Shape>(shapes, 0, count);
         public event EventHandler? TypeChanged;
-        private ShapeType currentType = ShapeType.Line;
+        private ShapeInfo currentShape = ShapeCatalog.Items[1];
         private Shape? current;
         private bool drawing;
-        
+        private MyEditor() { }
 
-        private readonly Dictionary<ShapeType, Func<int, int, int, int, Shape>> factories;
 
-        private MyEditor() => factories = new Dictionary<ShapeType, Func<int, int, int, int, Shape>>
-            {
-                [ShapeType.Point] = (x1, y1, _, _) => new PointShape(x1, y1),
-                [ShapeType.Line] = (x1, y1, x2, y2) => new LineShape(x1, y1, x2, y2),
-                [ShapeType.Rectangle] = (x1, y1, x2, y2) => new RectangleShape(x1, y1, x2, y2),
-                [ShapeType.Ellipse] = (x1, y1, x2, y2) => new EllipseShape(x1, y1, x2, y2),
-                [ShapeType.NodeLine] = (x1, y1, x2, y2) => new NodeLineShape (x1, y1, x2, y2),
-                [ShapeType.CubeCascade] = (x1, y1, x2, y2) => new CubeCascadeShape(x1, y1, x2, y2)
-            };
-
-        public ShapeType CurrentType
+        public ShapeInfo CurrentShape
         {
-            get => currentType;
+            get => currentShape;
             set
             {
-                if (currentType == value) return;
-                currentType = value;
+                if (currentShape == value) return;
+                currentShape = value;
                 TypeChanged?.Invoke(this, EventArgs.Empty);
-
-
             }
         }
         public void MouseDown(int x, int y)
         {
-            current = factories[currentType](x, y, x, y);
+            current = currentShape.Create(x, y, x, y);
             drawing = true;
         }
         public bool MouseMove(int x, int y)

@@ -5,47 +5,13 @@ namespace Lab5
     public partial class Form1 : Form
     {
         private static readonly MyEditor editor = MyEditor.Instance;
+        private readonly List<ToolStripItem> shapeToolItems = [];
         private MyTable? table;
         public Form1()
         {
             InitializeComponent();
             DoubleBuffered = true;
-            LoadToolIcons();
-
-            miPoint.Tag = MyEditor.ShapeType.Point;
-            miPoint.Click += ShapeTool_Click;
-            miLine.Tag = MyEditor.ShapeType.Line;
-            miLine.Click += ShapeTool_Click;
-
-            miEllipse.Tag = MyEditor.ShapeType.Ellipse;
-            miEllipse.Click += ShapeTool_Click;
-
-            miRectangle.Tag = MyEditor.ShapeType.Rectangle;
-            miRectangle.Click += ShapeTool_Click;
-
-            miNodeLine.Tag = MyEditor.ShapeType.NodeLine;
-            miNodeLine.Click += ShapeTool_Click;
-
-            miCubeCascade.Tag = MyEditor.ShapeType.CubeCascade;
-            miCubeCascade.Click += ShapeTool_Click;
-
-            tbsPoint.Tag = MyEditor.ShapeType.Point;
-            tbsPoint.Click += ShapeTool_Click;
-
-            tbsLine.Tag = MyEditor.ShapeType.Line;
-            tbsLine.Click += ShapeTool_Click;
-
-            tbsEllipse.Tag = MyEditor.ShapeType.Ellipse;
-            tbsEllipse.Click += ShapeTool_Click;
-
-            tbsRectangle.Tag = MyEditor.ShapeType.Rectangle;
-            tbsRectangle.Click += ShapeTool_Click;
-
-            tbsNodeLine.Tag = MyEditor.ShapeType.NodeLine;
-            tbsNodeLine.Click += ShapeTool_Click;
-
-            tbsCubeCascade.Tag = MyEditor.ShapeType.CubeCascade;
-            tbsCubeCascade.Click += ShapeTool_Click;
+            InitShapeTools();
 
             MouseDown += Form1_MouseDown;
             MouseMove += Form1_MouseMove;
@@ -54,16 +20,32 @@ namespace Lab5
             UpdateToolChecks();
         }
 
-        private void LoadToolIcons()
+        private void InitShapeTools()
         {
-            tbsPoint.Image = LoadEmbeddedImage("Point.png");
-            tbsLine.Image = LoadEmbeddedImage("Line.png");
-            tbsEllipse.Image = LoadEmbeddedImage("Ellipse.png");
-            tbsRectangle.Image = LoadEmbeddedImage("Rectangle.png");
-            tbsNodeLine.Image = LoadEmbeddedImage("NodeLine.png");
-            tbsCubeCascade.Image = LoadEmbeddedImage("CubeCascade.png");
-        }
+            foreach (ShapeInfo info in ShapeCatalog.Items)
+            {
+                ToolStripMenuItem menu = new(info.Name)
+                {
+                    Tag = info
+                };
+                menu.Click += ShapeTool_Click;
+                objectToolStripMenuItem.DropDownItems.Add(menu);
+                shapeToolItems.Add(menu);
 
+                ToolStripButton toolButton = new()
+                {
+                    Image = LoadEmbeddedImage(info.Icon),
+                    Size = new Size(23, 22),
+                    Tag = info,
+                    Text = info.Name,
+                    ToolTipText = info.Name,
+                    DisplayStyle = ToolStripItemDisplayStyle.Image
+                };
+                toolButton.Click += ShapeTool_Click;
+                toolStrip2.Items.Add(toolButton);
+                shapeToolItems.Add(toolButton);
+            };
+        }
         private static Image LoadEmbeddedImage(string fileName)
         {
             Assembly a = Assembly.GetExecutingAssembly();
@@ -105,8 +87,8 @@ namespace Lab5
 
         private void ShapeTool_Click(object? sender, EventArgs e)
         {
-            if (sender is not ToolStripItem { Tag: MyEditor.ShapeType shapeType }) return;
-            editor.CurrentType = shapeType;
+            if (sender is not ToolStripItem { Tag: ShapeInfo shapeInfo }) return;
+            editor.CurrentShape = shapeInfo;
         }
 
         private void Editor_TypeChanged(object? sender, EventArgs e)
@@ -116,15 +98,9 @@ namespace Lab5
 
         private void UpdateToolChecks()
         {
-            ToolStripItem[] toolItems =
-            [
-                miPoint, miLine, miEllipse, miRectangle, miNodeLine, miCubeCascade,
-                tbsPoint, tbsLine, tbsEllipse, tbsRectangle, tbsNodeLine, tbsCubeCascade
-            ];
-
-            foreach (var item in toolItems)
+            foreach (var item in shapeToolItems)
             {
-                bool isSelected = item.Tag is MyEditor.ShapeType type && type == editor.CurrentType;
+                bool isSelected = item.Tag is ShapeInfo shapeInfo && shapeInfo == editor.CurrentShape;
 
                 switch (item)
                 {
