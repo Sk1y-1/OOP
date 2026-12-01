@@ -67,8 +67,7 @@ public class MyEditor
             for (int i = 0; i < count; i++)
                 shapes[i].Draw(g, false);
 
-            if (drawing)
-                current?.Draw(g, true);
+            if (drawing) current?.Draw(g, true);
         }
     }
 }
