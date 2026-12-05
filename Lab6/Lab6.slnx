@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../Object2/Object2.csproj" />
+  <Project Path="../Object3/Object3.csproj" />
+  <Project Path="Lab6.csproj" />
+</Solution>
