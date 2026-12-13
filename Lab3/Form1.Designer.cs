@@ -75,28 +75,28 @@
             // 
             miPoint.Image = (Image)resources.GetObject("miPoint.Image");
             miPoint.Name = "miPoint";
-            miPoint.Size = new Size(188, 30);
+            miPoint.Size = new Size(149, 22);
             miPoint.Text = "Крапка";
             // 
             // miEllipse
             // 
             miEllipse.Image = (Image)resources.GetObject("miEllipse.Image");
             miEllipse.Name = "miEllipse";
-            miEllipse.Size = new Size(188, 30);
+            miEllipse.Size = new Size(149, 22);
             miEllipse.Text = "Еліпс";
             // 
             // miLine
             // 
             miLine.Image = (Image)resources.GetObject("miLine.Image");
             miLine.Name = "miLine";
-            miLine.Size = new Size(188, 30);
+            miLine.Size = new Size(149, 22);
             miLine.Text = "Лінія";
             // 
             // miRectangle
             // 
             miRectangle.Image = (Image)resources.GetObject("miRectangle.Image");
             miRectangle.Name = "miRectangle";
-            miRectangle.Size = new Size(188, 30);
+            miRectangle.Size = new Size(149, 22);
             miRectangle.Text = "Прямокутник";
             // 
             // helpToolStripMenuItem
@@ -129,6 +129,7 @@
             tbsPoint.Name = "tbsPoint";
             tbsPoint.Size = new Size(23, 22);
             tbsPoint.Text = "toolStripButton1";
+            tbsPoint.ToolTipText = "крапка";
             // 
             // tbsEllipse
             // 
@@ -138,6 +139,7 @@
             tbsEllipse.Name = "tbsEllipse";
             tbsEllipse.Size = new Size(23, 22);
             tbsEllipse.Text = "toolStripButton2";
+            tbsEllipse.ToolTipText = "еліпс";
             // 
             // tbsLine
             // 
@@ -147,6 +149,7 @@
             tbsLine.Name = "tbsLine";
             tbsLine.Size = new Size(23, 22);
             tbsLine.Text = "toolStripButton3";
+            tbsLine.ToolTipText = "лінія";
             // 
             // tbsRectangle
             // 
@@ -156,6 +159,7 @@
             tbsRectangle.Name = "tbsRectangle";
             tbsRectangle.Size = new Size(23, 22);
             tbsRectangle.Text = "toolStripButton4";
+            tbsRectangle.ToolTipText = "прямокутник";
             // 
             // Form1
             // 

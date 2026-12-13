@@ -13,7 +13,7 @@ namespace Lab1 {
         public GroupDialog()
         {
             groupListBox = new ListBox() { Left = 20, Top = 20, Width = 240, Height = 90 };
-            string[] groupnames = { "IM-53 ", "IM-51", "IM-1488", "IM-69" };
+            string[] groupnames = { "IM-53 ", "IM-51", "IM-43", "IM-42" };
             groupListBox.Items.AddRange(groupnames);
 
             btnYes = new Button() { Text = "Yes", Left = 20, Top = 130, Width = 100, DialogResult = DialogResult.OK };

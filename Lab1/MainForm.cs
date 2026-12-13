@@ -48,7 +48,7 @@
             this.Controls.Add(tabControl);
         }   
 
-        private void OpenDialogBtn0_Click(object sender, EventArgs e)
+        private void OpenDialogBtn0_Click(object? sender, EventArgs e)
         {
             using (InputDialog dialog = new InputDialog())
             {
@@ -59,7 +59,7 @@
              }
          }
 
-        private void OpenDialogBtn3_Click(object sender, EventArgs e)
+        private void OpenDialogBtn3_Click(object? sender, EventArgs e)
         {
             using (GroupDialog dialog = new GroupDialog())
             {

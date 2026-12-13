@@ -12,7 +12,6 @@ namespace Lab5
             InitializeComponent();
             DoubleBuffered = true;
             InitShapeTools();
-
             MouseDown += Form1_MouseDown;
             MouseMove += Form1_MouseMove;
             MouseUp += Form1_MouseUp;
@@ -35,7 +34,7 @@ namespace Lab5
                 ToolStripButton toolButton = new()
                 {
                     Image = LoadEmbeddedImage(info.Icon),
-                    Size = new Size(23, 22),
+                    Size = new Size(32, 32),
                     Tag = info,
                     Text = info.Name,
                     ToolTipText = info.Name,
