@@ -24,8 +24,6 @@ namespace CGW
                 new RemoveDuplicateLinesProcess()
                 ));
             
-
-
             foreach (TextProcess process in processes)
             {
                 processorBox.Items.Add(process);
