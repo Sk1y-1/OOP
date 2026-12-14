@@ -15,6 +15,15 @@ namespace CGW
             processes.Add(new SortLinesProcess());
             processes.Add(new ReverseLinesProcess());
             processes.Add(new ReplaceProcess());
+            processes.Add(new RemoveDuplicateLinesProcess());
+            processes.Add(new Base64EncodeProcess());
+            processes.Add(new Base64DecodeProcess());
+            processes.Add(new CompositeChainProcess(
+                new UpperCaseProcess(),
+                new ReverseLinesProcess(),
+                new RemoveDuplicateLinesProcess()
+                ));
+            
 
 
             foreach (TextProcess process in processes)
@@ -35,17 +44,22 @@ namespace CGW
                 r.FindText = findBox.Text;
                 r.ReplaceText = replaceBox.Text;
                 r.MatchCase = matchCaseBox.Checked;
-
             }
+           
+            else if (selectedProcess is RemoveDuplicateLinesProcess rd)
+                rd.MatchCase = matchCaseBox.Checked;
+
             outputBox.Text = selectedProcess.Process(inputBox.Text);
         }
 
         private void processorBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             bool isReplace = processorBox.SelectedItem is ReplaceProcess;
+            bool isRemoveDuplicates = processorBox.SelectedItem is RemoveDuplicateLinesProcess;
+            
             findBox.Enabled = isReplace;
             replaceBox.Enabled = isReplace;
-            matchCaseBox.Enabled = isReplace;
+            matchCaseBox.Enabled = isReplace || isRemoveDuplicates;
         }
 
         private void openButton_Click(object sender, EventArgs e)

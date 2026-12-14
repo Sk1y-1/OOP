@@ -53,9 +53,9 @@
             // 
             processorBox.DropDownStyle = ComboBoxStyle.DropDownList;
             processorBox.FormattingEnabled = true;
-            processorBox.Location = new Point(620, 22);
+            processorBox.Location = new Point(599, 22);
             processorBox.Name = "processorBox";
-            processorBox.Size = new Size(168, 23);
+            processorBox.Size = new Size(189, 23);
             processorBox.TabIndex = 1;
             processorBox.SelectedIndexChanged += processorBox_SelectedIndexChanged;
             // 
@@ -69,7 +69,7 @@
             // 
             // applyButton
             // 
-            applyButton.Location = new Point(698, 51);
+            applyButton.Location = new Point(698, 56);
             applyButton.Name = "applyButton";
             applyButton.Size = new Size(90, 23);
             applyButton.TabIndex = 4;
@@ -136,7 +136,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(547, 25);
+            label3.Location = new Point(526, 25);
             label3.Name = "label3";
             label3.Size = new Size(67, 15);
             label3.TabIndex = 3;
