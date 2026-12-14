@@ -52,14 +52,22 @@
     {
         public string? FindText { get; set; }
         public string? ReplaceText { get; set; }
-
+        public bool MatchCase { get; set; } = true;
+        
         public override string Name => "Знайти та Замінити";
         public override string Process(string input)
         {
+            StringComparison comparison;
+
             if (string.IsNullOrEmpty(FindText))
                 return input;
-            return input.Replace(FindText, ReplaceText ?? string.Empty);
-           
+
+            if (MatchCase)
+                comparison = StringComparison.CurrentCulture;
+            else
+                comparison = StringComparison.CurrentCultureIgnoreCase;
+
+            return input.Replace(FindText, ReplaceText ?? string.Empty, comparison);
         }
     }
 }
