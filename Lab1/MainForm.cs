@@ -24,7 +24,7 @@
             TabControl tabControl = new TabControl() { Dock = DockStyle.Fill };
             TabPage tab0 = new() { Text = "Option 0" };
             TabPage tab3 = new() { Text = "Option 3" };
-            ;
+            
             tabControl.TabPages.Add(tab0);
             tabControl.TabPages.Add(tab3);
 

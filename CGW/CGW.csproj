@@ -8,4 +8,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <EditorConfigFiles Remove="E:\source\repos\OOP\CGW\.editorconfig" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="E:\source\repos\OOP\CGW\.editorconfig" />
+  </ItemGroup>
+
 </Project>

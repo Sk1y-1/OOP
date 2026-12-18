@@ -1,4 +1,4 @@
-﻿namespace Lab3
+﻿namespace Lab2
 {
     partial class Form1
     {
@@ -38,7 +38,6 @@
             helpToolStripMenuItem = new ToolStripMenuItem();
             godWillHelpToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
-            SuspendLayout();
             // 
             // menuStrip1
             // 
@@ -48,7 +47,6 @@
             menuStrip1.Size = new Size(800, 24);
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
-            menuStrip1.ItemClicked += menuStrip1_ItemClicked;
             // 
             // fileToolStripMenuItem
             // 
@@ -68,7 +66,6 @@
             miEllipse.Name = "miEllipse";
             miEllipse.Size = new Size(180, 22);
             miEllipse.Text = "Ellipse";
-            miEllipse.Click += ellipseToolStripMenuItem_Click;
             // 
             // miLine
             // 
@@ -81,14 +78,12 @@
             miPoint.Name = "miPoint";
             miPoint.Size = new Size(180, 22);
             miPoint.Text = "Point";
-            miPoint.Click += dotToolStripMenuItem_Click;
             // 
             // miRectangle
             // 
             miRectangle.Name = "miRectangle";
             miRectangle.Size = new Size(180, 22);
             miRectangle.Text = "Rectangle";
-            miRectangle.Click += rectangleToolStripMenuItem_Click;
             // 
             // helpToolStripMenuItem
             // 
